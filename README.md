@@ -16,6 +16,9 @@ Install the project dependencies with [uv](https://docs.astral.sh/uv/). This com
 
 ```bash
 uv sync
+
+-- For database migrations
+brew install goose # only used to make migration files in migrations/
 ```
 
 ## Development Server
@@ -34,7 +37,8 @@ docker-compose up -d
 
 ## Running Tests
 
-To run tests, use the following command:
+To run tests, use the following command (if you are running tests with the database you need
+to run the docker-compose file.):
 
 ```bash
 uv run pytest

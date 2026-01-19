@@ -43,6 +43,18 @@ jobs:
       - name: Install dependencies
         run: uv sync --all-extras --dev
 
+      - name: Lint migrations
+        run: uv run sqlfluff lint migrations/
+
+      - name: Apply migrations
+        run: |
+          docker build -t migration-runner -f Dockerfile.migrations .
+          docker run --network host \
+            -v ${{ github.workspace }}/migrations:/migrations \
+            -e GOOSE_DRIVER=postgres \
+            -e GOOSE_DBSTRING="user=postgres password=postgres dbname=app host=localhost sslmode=disable" \
+            migration-runner up
+
       - name: Run tests
         env:
           POSTGRES_HOST: localhost

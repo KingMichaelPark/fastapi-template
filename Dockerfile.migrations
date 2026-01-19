@@ -1,0 +1,18 @@
+FROM golang:1.23-alpine AS builder
+
+# Install git required for fetching go modules (sometimes needed, harmless if not)
+RUN apk add --no-cache git
+
+# Build goose
+# We use the official cmd/goose entrypoint which includes all standard drivers (including postgres)
+RUN go install github.com/pressly/goose/v3/cmd/goose@latest
+
+FROM alpine:latest
+
+WORKDIR /migrations
+
+# Copy the binary from the builder stage
+COPY --from=builder /go/bin/goose /bin/goose
+
+# Default entrypoint to goose
+ENTRYPOINT ["/bin/goose"]
