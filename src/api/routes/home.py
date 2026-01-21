@@ -4,7 +4,7 @@ router = APIRouter()
 
 
 @router.get("/")
-async def root():
+async def root() -> dict[str, str]:
     """Return a welcome message for the API.
 
     Returns:
@@ -14,7 +14,7 @@ async def root():
 
 
 @router.get("/health")
-async def health():
+async def health() -> dict[str, str]:
     """Return the health status of the application.
 
     Returns:
